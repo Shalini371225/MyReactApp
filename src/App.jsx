@@ -1,5 +1,7 @@
+
 import { useState } from "react";
 import "./App.css";
+import varisu from "./assets/image.jpg";
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -8,16 +10,14 @@ function App() {
     setMenuOpen(false);
   };
 
-  // Images provided by you
+  // Image URLs
   const images = {
-    hero:
-      "https://i.pinimg.com/originals/36/80/b1/3680b1ea39cbe4ec8c88f23e4e5ae2fd.jpg",
+    hero: "https://i.pinimg.com/originals/36/80/b1/3680b1ea39cbe4ec8c88f23e4e5ae2fd.jpg",
 
     profile:
       "https://wallpaperbat.com/img/123855016-thalapathy-hd-wallpaper.jpg",
 
-    varisu:
-      "https://w0.peakpx.com/wallpaper/126/452/HD-wallpaper-varisu-vijay-walking-with-bag-vijay-actor-thalapathy.jpg",
+    varisu: varisu,
 
     portrait:
       "https://i.pinimg.com/736x/9d/ca/99/9dca99ce38e45ff79a70aeeb0e632d67.jpg",
@@ -29,8 +29,7 @@ function App() {
   return (
     <div className="app">
 
-      {/* ================= NAVBAR ================= */}
-
+      {/* NAVBAR */}
       <header className="navbar">
         <div className="nav-container">
 
@@ -46,53 +45,32 @@ function App() {
           </button>
 
           <nav className={menuOpen ? "nav-links active" : "nav-links"}>
-            <a href="#home" onClick={closeMenu}>
-              Home
-            </a>
-
-            <a href="#about" onClick={closeMenu}>
-              About
-            </a>
-
-            <a href="#career" onClick={closeMenu}>
-              Career
-            </a>
-
-            <a href="#movies" onClick={closeMenu}>
-              Movies
-            </a>
-
-            <a href="#awards" onClick={closeMenu}>
-              Awards
-            </a>
-
-            <a href="#gallery" onClick={closeMenu}>
-              Gallery
-            </a>
-
-            <a href="#contact" onClick={closeMenu}>
-              Contact
-            </a>
+            {["Home", "About", "Career", "Movies", "Awards", "Gallery", "Contact"].map(
+              (item) => (
+                <a
+                  key={item}
+                  href={`#${item.toLowerCase()}`}
+                  onClick={closeMenu}
+                >
+                  {item}
+                </a>
+              )
+            )}
           </nav>
+
         </div>
       </header>
 
-
-      {/* ================= HERO ================= */}
-
+      {/* HERO */}
       <section id="home" className="hero">
 
         <div className="hero-background">
-          <img
-            src={images.hero}
-            alt="Thalapathy Vijay"
-          />
+          <img src="/image.png" alt="Career" />
         </div>
 
         <div className="hero-overlay"></div>
 
         <div className="hero-content">
-
           <p className="hero-subtitle">
             THE ACTOR • THE STAR • THE ICON
           </p>
@@ -108,7 +86,6 @@ function App() {
           </p>
 
           <div className="hero-buttons">
-
             <a href="#about" className="primary-button">
               Explore Profile
             </a>
@@ -116,9 +93,7 @@ function App() {
             <a href="#movies" className="secondary-button">
               View Movies
             </a>
-
           </div>
-
         </div>
 
         <div className="scroll-down">
@@ -128,15 +103,11 @@ function App() {
 
       </section>
 
-
-      {/* ================= ABOUT ================= */}
-
+      {/* ABOUT */}
       <section id="about" className="section about-section">
 
         <div className="section-heading">
-          <div className="heading-number">
-            01
-          </div>
+          <div className="heading-number">01</div>
 
           <div>
             <p>GET TO KNOW</p>
@@ -144,11 +115,9 @@ function App() {
           </div>
         </div>
 
-
         <div className="about-content">
 
           <div className="about-image-wrapper">
-
             <div className="image-frame"></div>
 
             <img
@@ -161,9 +130,7 @@ function App() {
               <span>THALAPATHY</span>
               <strong>VIJAY</strong>
             </div>
-
           </div>
-
 
           <div className="about-details">
 
@@ -186,7 +153,6 @@ function App() {
               commercially successful and memorable films across
               different genres.
             </p>
-
 
             <div className="profile-details">
 
@@ -221,22 +187,14 @@ function App() {
               </div>
 
             </div>
-
           </div>
-
         </div>
-
       </section>
 
-
-      {/* ================= IMAGE BREAK ================= */}
-
+      {/* IMAGE BANNER */}
       <section className="image-banner">
 
-        <img
-          src={images.stylish}
-          alt="Vijay"
-        />
+        <img src={images.stylish} alt="Vijay" />
 
         <div className="banner-overlay"></div>
 
@@ -247,508 +205,236 @@ function App() {
 
       </section>
 
-
-      {/* ================= CAREER ================= */}
-
+      {/* CAREER */}
       <section id="career" className="section career-section">
 
         <div className="section-heading">
-
-          <div className="heading-number">
-            02
-          </div>
+          <div className="heading-number">02</div>
 
           <div>
             <p>THE JOURNEY</p>
             <h2>Career</h2>
           </div>
-
         </div>
 
+        {/* Career Image */}
+        <div className="career-image">
 
-        <div className="career-layout">
+          <img
+            src={images.varisu}
+            alt="Vijay Varisu"
+            onError={(e) => {
+              e.currentTarget.style.display = "none";
+              console.error("Career image failed to load");
+            }}
+          />
 
-          <div className="career-image">
-
-            <img
-              src={images.varisu}
-              alt="Vijay Varisu"
-            />
-
-            <div className="career-image-text">
-              THALAPATHY
-            </div>
-
-          </div>
-
-
-          <div className="timeline">
-
-            <div className="timeline-item">
-
-              <div className="timeline-year">
-                1992
-              </div>
-
-              <div className="timeline-content">
-                <h3>Acting Debut</h3>
-
-                <p>
-                  Vijay made his debut as a lead actor with
-                  Naalaiya Theerpu.
-                </p>
-              </div>
-
-            </div>
-
-
-            <div className="timeline-item">
-
-              <div className="timeline-year">
-                1996
-              </div>
-
-              <div className="timeline-content">
-                <h3>Poove Unakkaga</h3>
-
-                <p>
-                  The film became an important milestone in his
-                  early career and helped establish him with
-                  Tamil audiences.
-                </p>
-              </div>
-
-            </div>
-
-
-            <div className="timeline-item">
-
-              <div className="timeline-year">
-                2004
-              </div>
-
-              <div className="timeline-content">
-                <h3>Ghilli</h3>
-
-                <p>
-                  Ghilli became a major commercial success and
-                  remains one of the memorable films of his career.
-                </p>
-              </div>
-
-            </div>
-
-
-            <div className="timeline-item">
-
-              <div className="timeline-year">
-                2012
-              </div>
-
-              <div className="timeline-content">
-                <h3>Thuppakki</h3>
-
-                <p>
-                  Thuppakki marked another major success and
-                  showcased Vijay in an action-oriented role.
-                </p>
-              </div>
-
-            </div>
-
-
-            <div className="timeline-item">
-
-              <div className="timeline-year">
-                2017
-              </div>
-
-              <div className="timeline-content">
-                <h3>Mersal</h3>
-
-                <p>
-                  Mersal became a major commercial success and
-                  featured Vijay in multiple roles.
-                </p>
-              </div>
-
-            </div>
-
-
-            <div className="timeline-item">
-
-              <div className="timeline-year">
-                2023
-              </div>
-
-              <div className="timeline-content">
-                <h3>Leo</h3>
-
-                <p>
-                  Leo became one of the major films associated
-                  with Vijay's career in the 2020s.
-                </p>
-              </div>
-
-            </div>
-
+          <div className="career-image-text">
+            THALAPATHY
           </div>
 
         </div>
 
+        {/* Career Timeline */}
+        <div className="timeline">
+
+          <div className="timeline-item">
+            <div className="timeline-year">1992</div>
+            <div className="timeline-content">
+              <h3>Acting Debut</h3>
+              <p>
+                Vijay made his debut as a lead actor with
+                Naalaiya Theerpu.
+              </p>
+            </div>
+          </div>
+
+          <div className="timeline-item">
+            <div className="timeline-year">1996</div>
+            <div className="timeline-content">
+              <h3>Poove Unakkaga</h3>
+              <p>
+                The film became an important milestone in his
+                early career and helped establish him with
+                Tamil audiences.
+              </p>
+            </div>
+          </div>
+
+          <div className="timeline-item">
+            <div className="timeline-year">2004</div>
+            <div className="timeline-content">
+              <h3>Ghilli</h3>
+              <p>
+                Ghilli became a major commercial success and
+                remains one of the memorable films of his career.
+              </p>
+            </div>
+          </div>
+
+          <div className="timeline-item">
+            <div className="timeline-year">2012</div>
+            <div className="timeline-content">
+              <h3>Thuppakki</h3>
+              <p>
+                Thuppakki marked another major success and
+                showcased Vijay in an action-oriented role.
+              </p>
+            </div>
+          </div>
+
+          <div className="timeline-item">
+            <div className="timeline-year">2017</div>
+            <div className="timeline-content">
+              <h3>Mersal</h3>
+              <p>
+                Mersal became a major commercial success and
+                featured Vijay in multiple roles.
+              </p>
+            </div>
+          </div>
+
+          <div className="timeline-item">
+            <div className="timeline-year">2023</div>
+            <div className="timeline-content">
+              <h3>Leo</h3>
+              <p>
+                Leo became one of the major films associated
+                with Vijay's career in the 2020s.
+              </p>
+            </div>
+          </div>
+
+        </div>
       </section>
 
-
-      {/* ================= MOVIES ================= */}
-
+      {/* MOVIES */}
       <section id="movies" className="section movies-section">
 
         <div className="section-heading">
-
-          <div className="heading-number">
-            03
-          </div>
+          <div className="heading-number">03</div>
 
           <div>
             <p>FILMOGRAPHY</p>
             <h2>Popular Movies</h2>
           </div>
-
         </div>
-
 
         <div className="movie-grid">
 
-          <div className="movie-card">
+          {[
+            { year: "2004", title: "Ghilli", genre: "Action • Romance • Sports", image: images.portrait },
+            { year: "2012", title: "Thuppakki", genre: "Action • Thriller", image: images.hero },
+            { year: "2017", title: "Mersal", genre: "Action • Drama • Thriller", image: images.stylish },
+            { year: "2021", title: "Master", genre: "Action • Drama", image: images.profile },
+            { year: "2023", title: "Varisu", genre: "Family • Drama", image: images.varisu },
+            { year: "2023", title: "Leo", genre: "Action • Thriller", image: images.portrait },
+          ].map((movie, index) => (
 
-            <div className="movie-image">
+            <div className="movie-card" key={movie.title}>
 
-              <img
-                src={images.portrait}
-                alt="Ghilli Vijay"
-              />
+              <div className="movie-image">
+                <img src={movie.image} alt={movie.title} />
 
-              <div className="movie-number">
-                01
+                <div className="movie-number">
+                  {String(index + 1).padStart(2, "0")}
+                </div>
+              </div>
+
+              <div className="movie-info">
+                <span>{movie.year}</span>
+                <h3>{movie.title}</h3>
+                <p>{movie.genre}</p>
               </div>
 
             </div>
 
-            <div className="movie-info">
-              <span>2004</span>
-              <h3>Ghilli</h3>
-              <p>Action • Romance • Sports</p>
-            </div>
-
-          </div>
-
-
-          <div className="movie-card">
-
-            <div className="movie-image">
-
-              <img
-                src={images.hero}
-                alt="Thuppakki Vijay"
-              />
-
-              <div className="movie-number">
-                02
-              </div>
-
-            </div>
-
-            <div className="movie-info">
-              <span>2012</span>
-              <h3>Thuppakki</h3>
-              <p>Action • Thriller</p>
-            </div>
-
-          </div>
-
-
-          <div className="movie-card">
-
-            <div className="movie-image">
-
-              <img
-                src={images.stylish}
-                alt="Mersal Vijay"
-              />
-
-              <div className="movie-number">
-                03
-              </div>
-
-            </div>
-
-            <div className="movie-info">
-              <span>2017</span>
-              <h3>Mersal</h3>
-              <p>Action • Drama • Thriller</p>
-            </div>
-
-          </div>
-
-
-          <div className="movie-card">
-
-            <div className="movie-image">
-
-              <img
-                src={images.profile}
-                alt="Master Vijay"
-              />
-
-              <div className="movie-number">
-                04
-              </div>
-
-            </div>
-
-            <div className="movie-info">
-              <span>2021</span>
-              <h3>Master</h3>
-              <p>Action • Drama</p>
-            </div>
-
-          </div>
-
-
-          <div className="movie-card">
-
-            <div className="movie-image">
-
-              <img
-                src={images.varisu}
-                alt="Varisu Vijay"
-              />
-
-              <div className="movie-number">
-                05
-              </div>
-
-            </div>
-
-            <div className="movie-info">
-              <span>2023</span>
-              <h3>Varisu</h3>
-              <p>Family • Drama</p>
-            </div>
-
-          </div>
-
-
-          <div className="movie-card">
-
-            <div className="movie-image">
-
-              <img
-                src={images.portrait}
-                alt="Leo Vijay"
-              />
-
-              <div className="movie-number">
-                06
-              </div>
-
-            </div>
-
-            <div className="movie-info">
-              <span>2023</span>
-              <h3>Leo</h3>
-              <p>Action • Thriller</p>
-            </div>
-
-          </div>
+          ))}
 
         </div>
-
       </section>
 
-
-      {/* ================= AWARDS ================= */}
-
+      {/* AWARDS */}
       <section id="awards" className="section awards-section">
 
         <div className="section-heading">
-
-          <div className="heading-number">
-            04
-          </div>
+          <div className="heading-number">04</div>
 
           <div>
             <p>RECOGNITION</p>
             <h2>Awards & Achievements</h2>
           </div>
-
         </div>
-
 
         <div className="awards-grid">
 
-          <div className="award-card">
-            <div className="award-icon">★</div>
-            <span>01</span>
-            <h3>Film Recognition</h3>
-            <p>
-              Recognized for memorable performances across
-              different stages of his cinematic career.
-            </p>
-          </div>
+          {[
+            ["01", "Film Recognition", "Recognized for memorable performances across different stages of his cinematic career."],
+            ["02", "Popular Star", "Known for a strong connection with audiences and an extensive fan following."],
+            ["03", "Box Office Success", "Several films in his career have achieved major commercial success."],
+            ["04", "Global Fan Base", "Vijay has a large audience and fan community across different parts of the world."],
+          ].map(([number, title, description]) => (
 
+            <div className="award-card" key={number}>
+              <div className="award-icon">★</div>
+              <span>{number}</span>
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </div>
 
-          <div className="award-card">
-            <div className="award-icon">★</div>
-            <span>02</span>
-            <h3>Popular Star</h3>
-            <p>
-              Known for a strong connection with audiences and
-              an extensive fan following.
-            </p>
-          </div>
-
-
-          <div className="award-card">
-            <div className="award-icon">★</div>
-            <span>03</span>
-            <h3>Box Office Success</h3>
-            <p>
-              Several films in his career have achieved major
-              commercial success.
-            </p>
-          </div>
-
-
-          <div className="award-card">
-            <div className="award-icon">★</div>
-            <span>04</span>
-            <h3>Global Fan Base</h3>
-            <p>
-              Vijay has a large audience and fan community
-              across different parts of the world.
-            </p>
-          </div>
+          ))}
 
         </div>
-
       </section>
 
-
-      {/* ================= GALLERY ================= */}
-
+      {/* GALLERY */}
       <section id="gallery" className="section gallery-section">
 
         <div className="section-heading">
-
-          <div className="heading-number">
-            05
-          </div>
+          <div className="heading-number">05</div>
 
           <div>
             <p>VISUAL MOMENTS</p>
             <h2>Gallery</h2>
           </div>
-
         </div>
-
 
         <div className="gallery-grid">
 
-          <div className="gallery-item large">
+          {[
+            ["01", "Thalapathy", images.hero],
+            ["02", "Star", images.profile],
+            ["03", "Style", images.varisu],
+            ["04", "Vijay", images.portrait],
+            ["05", "Icon", images.stylish],
+          ].map(([number, title, image], index) => (
 
-            <img
-              src={images.hero}
-              alt="Vijay Gallery"
-            />
+            <div
+              className={`gallery-item ${index === 0 || index === 4 ? "large" : ""}`}
+              key={number}
+            >
 
-            <div className="gallery-overlay">
-              <span>01</span>
-              <h3>Thalapathy</h3>
+              <img src={image} alt={title} />
+
+              <div className="gallery-overlay">
+                <span>{number}</span>
+                <h3>{title}</h3>
+              </div>
+
             </div>
 
-          </div>
-
-
-          <div className="gallery-item">
-
-            <img
-              src={images.profile}
-              alt="Vijay Gallery"
-            />
-
-            <div className="gallery-overlay">
-              <span>02</span>
-              <h3>Star</h3>
-            </div>
-
-          </div>
-
-
-          <div className="gallery-item">
-
-            <img
-              src={images.varisu}
-              alt="Vijay Gallery"
-            />
-
-            <div className="gallery-overlay">
-              <span>03</span>
-              <h3>Style</h3>
-            </div>
-
-          </div>
-
-
-          <div className="gallery-item">
-
-            <img
-              src={images.portrait}
-              alt="Vijay Gallery"
-            />
-
-            <div className="gallery-overlay">
-              <span>04</span>
-              <h3>Vijay</h3>
-            </div>
-
-          </div>
-
-
-          <div className="gallery-item large">
-
-            <img
-              src={images.stylish}
-              alt="Vijay Gallery"
-            />
-
-            <div className="gallery-overlay">
-              <span>05</span>
-              <h3>Icon</h3>
-            </div>
-
-          </div>
+          ))}
 
         </div>
-
       </section>
 
-
-      {/* ================= CONTACT ================= */}
-
+      {/* CONTACT */}
       <section id="contact" className="contact-section">
 
         <div className="contact-image">
-
-          <img
-            src={images.profile}
-            alt="Vijay"
-          />
-
+          <img src={images.profile} alt="Vijay" />
           <div className="contact-overlay"></div>
-
         </div>
-
 
         <div className="contact-content">
 
@@ -770,21 +456,16 @@ function App() {
           </a>
 
         </div>
-
       </section>
 
-
-      {/* ================= FOOTER ================= */}
-
+      {/* FOOTER */}
       <footer>
 
         <div className="footer-logo">
           VIJAY<span>.</span>
         </div>
 
-        <p>
-          Thalapathy Vijay — Actor Profile
-        </p>
+        <p>Thalapathy Vijay — Actor Profile</p>
 
         <div className="footer-line"></div>
 
